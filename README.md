@@ -6,6 +6,14 @@ jedes gefundene Schild einer der 43 Klassen des
 [German Traffic Sign Recognition Benchmark](https://benchmark.ini.rub.de/) zu.
 Eine Streamlit-Oberfläche zeigt das Ergebnis direkt am Bild.
 
+![Erkannte Schilder: Vorfahrtstraße und Tempo 70](docs/demo.jpg)
+
+Ausschnitt einer Szene aus dem Testset des
+[German Traffic Sign Detection Benchmark](https://github.com/houbensebastian/GermanTrafficSignBenchmarks)
+(Houben et al., IJCNN 2013), mit den Gewichten aus diesem Repo. Auf anderen
+Szenen gibt es auch Fehlgriffe, etwa wenn ein Zusatzschild als eigenes
+Verkehrszeichen klassifiziert wird.
+
 ## Ablauf
 
 1. **Erkennung:** YOLOv8n, trainiert auf eine einzige Klasse „Schild“

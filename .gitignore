@@ -68,3 +68,4 @@ data/
 *.pptx
 *.mp4
 !requirements.txt
+!docs/*.jpg
