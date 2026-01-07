@@ -1,82 +1,39 @@
-# GTSRB – German Traffic Sign Recognition Benchmark
+# Verkehrszeichenerkennung (GTSRB)
 
-Ein Deep-Learning-Projekt zur Klassifikation deutscher Verkehrsschilder mithilfe von Convolutional Neural Networks (CNNs) auf Basis des GTSRB-Datensatzes.
+Zweistufige Pipeline für deutsche Verkehrszeichen, entstanden als Kursprojekt
+im Bachelor (2025): YOLOv8 findet die Schilder im Bild, ein eigenes CNN ordnet
+jedes gefundene Schild einer der 43 Klassen des
+[German Traffic Sign Recognition Benchmark](https://benchmark.ini.rub.de/) zu.
+Eine Streamlit-Oberfläche zeigt das Ergebnis direkt am Bild.
 
-## 🔍 Projektüberblick
+## Ablauf
 
-Dieses Projekt implementiert ein CNN-Modell zur Bildklassifikation mit dem Ziel, deutsche Verkehrsschilder automatisiert zu erkennen. Der verwendete Datensatz ist der **German Traffic Sign Recognition Benchmark (GTSRB)** – ein standardisierter Datensatz für Forschung im Bereich Computer Vision im Kontext autonomer Fahrzeuge.
+1. **Erkennung:** YOLOv8n, trainiert auf eine einzige Klasse „Schild“
+   (`runs/detect/train4/weights/best.pt`).
+2. **Ausschnitt:** Jede gefundene Box wird ausgeschnitten und auf 64 × 64
+   Pixel skaliert.
+3. **Klassifikation:** CNN mit drei Faltungsblöcken (Conv, BatchNorm, ReLU,
+   MaxPool) und zwei Dense-Schichten mit Dropout (`models/gtsrb_cnn.pt`).
 
-## 📦 Inhalt
+## Dateien
 
-- `train_model.py` – Trainingspipeline für das CNN-Modell
-- `predict.py` – Vorhersage-Skript für Einzelbilder
-- `utils.py` – Hilfsfunktionen (z. B. Datenvorverarbeitung)
-- `load_data.py` – Funktionen zum Laden und Vorverarbeiten des GTSRB-Datensatzes
-- `model.py` – Definition des CNN-Modells
-- `requirements.txt` – Liste benötigter Python-Bibliotheken
+| Datei | Inhalt |
+|---|---|
+| `cnn_train.py` | Training des CNN: Augmentation, gewichtetes Sampling gegen ungleich verteilte Klassen, 20 Epochen |
+| `evaluatingCNN.py` | Training und Auswertung mit Precision, Recall, F1 und ROC-AUC je Klasse |
+| `detect_and_crop.py` | Pipeline aus Erkennung, Ausschnitt und Klassifikation, gibt ein annotiertes Bild zurück |
+| `interface.py` | Streamlit-Oberfläche |
+| `data.yaml` | Datensatz-Konfiguration für das YOLO-Training |
+| `models/` | trainierte CNN-Gewichte, `V1` bis `V4` aus früheren Läufen |
 
-## 🚀 Setup & Installation
+## Ausführen
 
-### 1. Voraussetzungen
-
-- Python ≥ 3.6
-- Virtuelle Umgebung empfohlen (z. B. `venv` oder `conda`)
-
-### 2. Repository klonen
-
-```bash
-git clone https://github.com/cmuenzin/GTSRB.git
-cd GTSRB
-```
-
-### 3. Abhängigkeiten installieren
 ```bash
 pip install -r requirements.txt
+streamlit run interface.py
 ```
 
-### 4. GTSRB-Datensatz herunterladen
-Lade den Datensatz von GTSRB Download-Seite herunter und entpacke ihn in das Projektverzeichnis:
-```
-GTSRB/
-└── Final_Training/
-    └── Images/
-```
-
-## Anwendung
-
-### 🏋️‍♂️ Modell trainieren
-```
-python train_model.py
-```
-Optional: Hyperparameter und Pfade können direkt im Skript angepasst werden.
-
-### 📈 Modell bewerten
-Während des Trainings werden Metriken wie Genauigkeit und Verlust ausgegeben. Zusätzlich können Validierungsdaten verwendet werden, um das Modellverhalten zu überwachen.
-
-### 🔮 Einzelbild-Vorhersage
-```
-python predict.py path_to_image.jpg
-```
-Das Skript gibt die erkannte Verkehrsschild-Klasse und den zugehörigen Labelnamen aus.
-
-
-## Evaluation
-
-### 🧠 Modellarchitektur
-Das CNN besteht aus mehreren Schichten:
-Conv2D → ReLU → MaxPooling
-Dropout zur Regularisierung
-Dense-Schichten mit Softmax-Ausgabe für Klassifikation in 43 Klassen
-
-### 📊 Ergebnisse
-Das Modell erreicht auf dem GTSRB-Datensatz eine Genauigkeit von über 95 % (je nach Hyperparameterwahl und Datenaugmentierung).
-
-### ✅ ToDo / Weiterentwicklung
- Integration von Datenaugmentation
- Export als .onnx oder .tflite für Edge Deployment
- Live-Feed-Integration mit Webcam / Dashcam
- Optimierung der Trainingsdauer durch Transfer Learning
-
-### 📚 Quellen
-GTSRB Dataset: https://benchmark.ini.rub.de/
-
+Ein eigenes Bild hochladen funktioniert direkt. Für das Training und den
+Knopf „Zufallsbild laden“ erwartet der Code den GTSRB-Datensatz unter
+`data/recognition/Train/<Klasse>/` und `data/recognition/Test/`. Der Datensatz
+liegt nicht im Repo.
