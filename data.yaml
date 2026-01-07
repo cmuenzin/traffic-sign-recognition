@@ -1,5 +1,6 @@
-train: C:/Users/casam/Documents/06_Coding/Python/MachineLearning/01_roadSignsProject/data/detection/images/train
-val: C:/Users/casam/Documents/06_Coding/Python/MachineLearning/01_roadSignsProject/data/detection/images/val
+path: data/detection
+train: images/train
+val: images/val
 
 nc: 1
 names: ['NoLabel']

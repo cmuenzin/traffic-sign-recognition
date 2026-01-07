@@ -67,3 +67,4 @@ data/
 *.ppt
 *.pptx
 *.mp4
+!requirements.txt

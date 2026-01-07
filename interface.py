@@ -6,7 +6,7 @@ import streamlit as st
 import numpy as np
 from detect_and_crop import detect_and_classify
 
-TEST_IMAGES_DIR = r"C:\Users\casam\Documents\06_Coding\Python\MachineLearning\01_roadSignsProject\data\recognition\Test"
+TEST_IMAGES_DIR = os.path.join("data", "recognition", "Test")
 
 st.title("Verkehrszeichenerkennung GTSRB")
 st.write("Lade ein Testbild hoch oder nutze ein zufällig ausgewähltes Bild.")

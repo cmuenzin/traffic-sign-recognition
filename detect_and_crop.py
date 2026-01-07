@@ -10,7 +10,7 @@ import torch.nn as nn
 
 # Pfadkonfiguration
 test_images_path = os.path.join("data", "recognition", "Test")
-yolo_model_path = r"C:\Users\casam\Documents\06_Coding\Python\MachineLearning\01_roadSignsProject\runs\detect\train4\weights\best.pt"
+yolo_model_path = os.path.join("runs", "detect", "train4", "weights", "best.pt")
 cnn_model_path = os.path.join("models", "gtsrb_cnn.pt")
 
 # Fest codiertes Mapping – gewünschte Zuordnung
